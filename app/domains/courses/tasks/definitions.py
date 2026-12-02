@@ -32,7 +32,7 @@ def scrape_to_parquet_task() -> None:
 
 
 def bootstrap_db_task() -> dict[str, int] | None:
-    """Standard synchronous RQ task entrypoint for bootstrapping DB from Parquet."""
+    """Standard synchronous RQ task entrypoint for bootstrapping DB from pg_dump."""
     try:
 
         return asyncio.run(bootstrap_db())

@@ -267,7 +267,7 @@ async def trigger_scrape_to_parquet(
     response_model=TaskQueueResponse,
     status_code=status.HTTP_200_OK,
     summary="Enqueue DB database bootstrap task",
-    description="Submits a background task to bootstrap DB tables and upsert records from Parquet snapshots.",
+    description="Submits a background task to bootstrap DB tables and restore records from data/pg_dump.",
 )
 async def trigger_bootstrap_db(request: Request) -> TaskQueueResponse:
     queue = request.app.state.queue
