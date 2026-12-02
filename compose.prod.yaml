@@ -9,6 +9,7 @@ services:
       - TZ=Asia/Taipei
     volumes:
       - postgres_data:/var/lib/postgresql
+      - ./data/pg_dump:/docker-entrypoint-initdb.d:ro
     networks:
       - school-db-net
     healthcheck:
@@ -65,6 +66,8 @@ services:
     build: .
     command: ["python", "-m", "app.worker"]
     restart: always
+    volumes:
+      - ./data:/app/data
     environment:
       - PYTHONWARNINGS=ignore:resource_tracker:UserWarning
       - TZ=Asia/Taipei
