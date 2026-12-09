@@ -23,7 +23,7 @@ services:
 
   redis:
     container_name: school-redis-local
-    image: redis:8.12.0-trixie
+    image: redis:8.12.2-trixie
     restart: always
     environment:
       - TZ=Asia/Taipei
